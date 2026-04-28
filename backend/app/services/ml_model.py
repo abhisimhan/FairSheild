@@ -50,7 +50,8 @@ class MLService:
         
         # Save model and encoders
         model_id = f"model_{np.random.randint(1000, 9999)}"
-        model_dir = f"models/{model_id}"
+        base_dir = "/tmp/models" if os.environ.get("VERCEL") else "models"
+        model_dir = f"{base_dir}/{model_id}"
         os.makedirs(model_dir, exist_ok=True)
         
         joblib.dump(model, f"{model_dir}/model.joblib")

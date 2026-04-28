@@ -8,7 +8,7 @@ import pandas as pd
 
 router = APIRouter()
 
-UPLOAD_DIR = "datasets"
+UPLOAD_DIR = "/tmp/datasets" if os.environ.get("VERCEL") else "datasets"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 @router.post("/upload")
